@@ -58,3 +58,15 @@ no global audit suppression was added.
 The previously documented braces and sprintf-js advisories are no longer
 reported by the current npm audit response. Historical dismissals remain in
 GitHub's alert history.
+
+# Follow-up review — 2026-12-08
+
+Resolved all three open Dependabot alerts (#160–162) by requiring minimatch
+11.0.11 for modern consumers and cross-spawn 7.1.2 for 7.x consumers. The
+cross-spawn override also covers additional critical/high advisories reported
+by npm audit. Legacy minimatch 3 consumers retain their compatible API.
+
+Verified every original alert's vulnerable range against the complete lockfile:
+no affected versions remain for those alerts. `pnpm audit` reports zero
+vulnerabilities. No alerts were dismissed or audit exceptions added.
+Validation: ESLint, route generation, TypeScript, and production build.
