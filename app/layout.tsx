@@ -54,7 +54,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
-      <body className="flex min-h-svh flex-col">
+      <body id="top" className="flex min-h-svh flex-col">
         <Providers>
           <SiteHeader />
           <main className="flex-1">{children}</main>

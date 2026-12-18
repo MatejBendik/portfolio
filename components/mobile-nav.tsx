@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/sheet";
 
 const links = [
+  { label: "Work", href: "/#work" },
   { label: "Products", href: "/products" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },

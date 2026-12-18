@@ -1,92 +1,46 @@
-"use client";
-
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
-import { motion } from "motion/react";
-import { Button } from "@/components/ui/button";
-import { GridAndDotBackground } from "@/components/ui/grid-and-dot-background";
+import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import { siteConfig } from "@/lib/site";
-
-const ease = [0.22, 1, 0.36, 1] as const;
+import styles from "./hero.module.css";
 
 export function Hero() {
-  const enter = (delay: number) => ({
-    initial: { opacity: 0, y: 22 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.7, delay, ease },
-  });
-
   return (
-    <section className="relative min-h-[calc(100svh-4rem)] overflow-hidden border-b border-border">
-      <GridAndDotBackground />
-      <div className="site-container relative z-10 grid min-h-[calc(100svh-4rem)] items-center gap-10 py-10 sm:py-12 lg:grid-cols-[minmax(0,1.22fr)_minmax(22rem,.78fr)] lg:gap-16 lg:py-10">
-        <div>
-          <motion.a
-            href="https://matejbendik.gumroad.com/l/shipsafeai"
-            target="_blank"
-            rel="noreferrer"
-            {...enter(0.05)}
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] backdrop-blur-sm transition-colors hover:border-foreground"
-          >
-            <span className="size-1.5 rounded-full bg-foreground" />
-            Currently building ShipSafe AI
-            <ArrowUpRight className="size-3.5" aria-hidden="true" />
-          </motion.a>
-
-          <motion.p
-            {...enter(0.12)}
-            className="mt-8 font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground"
-          >
-            Full-stack developer · Slovakia
-          </motion.p>
-          <motion.h1
-            {...enter(0.18)}
-            className="mt-4 max-w-4xl text-balance text-[clamp(3.25rem,8vw,7.6rem)] leading-[0.88] font-semibold tracking-[-0.075em]"
-          >
-            I build and ship useful internet products.
-          </motion.h1>
-          <motion.p
-            {...enter(0.26)}
-            className="mt-7 max-w-xl text-balance text-lg leading-7 text-muted-foreground sm:text-xl sm:leading-8"
-          >
-            I&apos;m {siteConfig.shortName}, a developer turning small ideas into focused tools for builders, founders, and curious people.
-          </motion.p>
-          <motion.div {...enter(0.34)} className="mt-8 flex flex-wrap items-center gap-3">
-            <Button asChild size="lg" className="rounded-full px-6">
-              <Link href="/products">
-                Explore products
-                <ArrowDownRight aria-hidden="true" />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="rounded-full px-6">
-              <a href={siteConfig.socials.x} target="_blank" rel="noreferrer">
-                Follow the journey
-                <ArrowUpRight aria-hidden="true" />
-              </a>
-            </Button>
-          </motion.div>
+    <section className={styles.hero} aria-labelledby="name">
+      <div className={styles.intro}>
+        <p className={styles.location}>
+          <MapPin size={15} aria-hidden /> Based in {siteConfig.location}
+        </p>
+        <h1 id="name">Matej<br />Bendík<span>.</span></h1>
+        <p className={styles.bio}>
+          Full-stack developer &amp; AI enthusiast. I build in public,
+          from AI study tools to security checklists for developers.
+        </p>
+        <div className={styles.actions}>
+          <a href="#work" className={styles.primary}>
+            View work <ArrowDown size={17} aria-hidden />
+          </a>
+          <a href={siteConfig.socials.github}>GitHub <ArrowUpRight aria-hidden /></a>
+          <a href={siteConfig.socials.x}>X <ArrowUpRight aria-hidden /></a>
         </div>
-
-        <motion.div
-          {...enter(0.24)}
-          className="relative mx-auto w-full max-w-[28rem] self-center lg:mx-0"
-        >
-          <div className="absolute -inset-4 border border-border/80 bg-background/30 backdrop-blur-[2px]" />
-          <div className="relative aspect-[4/5] overflow-hidden border border-border bg-muted">
-            <Image
-              src="/images/matej-bendik-hero.png"
-              alt="Portrait of Matej Bendík"
-              fill
-              loading="eager"
-              sizes="(max-width: 1024px) 448px, 38vw"
-              className="object-contain object-bottom transition-transform duration-700 hover:scale-[1.025]"
-            />
-            <span className="absolute right-3 bottom-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/80">
-              MB / 2026
-            </span>
-          </div>
-        </motion.div>
+      </div>
+      <div className={styles.art} aria-hidden>
+        <div className={styles.sun} />
+        <svg viewBox="0 0 600 600" fill="none" stroke="currentColor">
+          <path d="M25 92h18m-9-9v18M550 505h18m-9-9v18" />
+          <ellipse cx="300" cy="320" rx="315" ry="127" transform="rotate(-27 300 320)" />
+        </svg>
+        <Image
+          src="/images/matej-bendik-hero.png"
+          alt=""
+          width={1096}
+          height={1435}
+          sizes="(max-width: 720px) 80vw, (max-width: 1364px) 40vw, 545px"
+          preload
+        />
+        <svg viewBox="0 0 600 600" fill="currentColor">
+          <path d="M491 47q3 52 49 55-46 4-49 55-4-51-49-55 45-3 49-55Z" />
+          <circle cx="19.3" cy="463" r="8" />
+        </svg>
       </div>
     </section>
   );

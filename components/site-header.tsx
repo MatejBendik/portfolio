@@ -1,10 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { CommandMenu } from "@/components/command-menu";
 import { MobileNav } from "@/components/mobile-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const navigation = [
+  { label: "Work", href: "/#work" },
   { label: "Products", href: "/products" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
@@ -13,33 +13,23 @@ const navigation = [
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/88 backdrop-blur-xl">
-      <div className="site-container flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-3" aria-label="Matej Bendík, home">
-          <span className="relative size-8 overflow-hidden rounded-full border border-border bg-muted">
-            <Image
-              src="/images/matej-bendik-portrait.jpg"
-              alt=""
-              fill
-              loading="eager"
-              sizes="32px"
-              className="object-cover object-[center_20%]"
-            />
-          </span>
-          <span className="text-sm font-semibold tracking-tight">Matej Bendík</span>
+      <div className="mx-auto w-[88%] max-w-[1200px] flex h-18 items-center justify-between gap-4">
+        <Link href="/" className="text-[32px] leading-none font-extrabold tracking-[-0.09em]" aria-label="mb. Matej Bendík, home">
+          mb<span className="text-(--signal)">.</span>
         </Link>
 
-        <div className="flex items-center gap-1">
-          <nav className="mr-2 hidden items-center sm:flex" aria-label="Primary navigation">
-            {navigation.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="rounded-full px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+        <nav className="hidden items-center gap-7 sm:flex sm:absolute sm:left-1/2 sm:-translate-x-1/2" aria-label="Primary navigation">
+          {navigation.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="py-2 text-sm font-medium hover:underline decoration-(--signal) decoration-2 underline-offset-6"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="flex items-center gap-2">
           <CommandMenu />
           <ThemeToggle />
           <MobileNav />
