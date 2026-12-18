@@ -36,9 +36,9 @@
 }
 
 :root {
-  --background: #f8f7f2;
-  --signal: #ff5128;
-  --foreground: #171714;
+  --background: #fff;
+  --signal: #64daf5;
+  --foreground: #090909;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.12 0 0);
   --popover: oklch(1 0 0);
@@ -59,8 +59,8 @@
 }
 
 .dark {
-  --background: #151513;
-  --foreground: oklch(0.95 0 0);
+  --background: #000;
+  --foreground: #fff;
   --card: oklch(0.135 0 0);
   --card-foreground: oklch(0.95 0 0);
   --popover: oklch(0.135 0 0);

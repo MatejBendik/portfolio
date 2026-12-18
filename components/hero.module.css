@@ -72,7 +72,7 @@
 .art > * { position: absolute; }
 .sun {
   inset: 9% 7% 5%;
-  background: var(--signal);
+  background: linear-gradient(155deg, var(--signal) 25%, color-mix(in srgb, var(--signal) 72%, black));
   border-radius: 50%;
 }
 .art svg { inset: 0; width: 100%; }
@@ -80,7 +80,7 @@
   width: 87%;
   bottom: 0;
   left: 6%;
-  filter: contrast(1.09);
+  filter: grayscale(1) contrast(1.09);
 }
 @media (min-width: 721px) and (max-width: 1000px) {
   .art { width: 112%; margin-left: -6%; }
