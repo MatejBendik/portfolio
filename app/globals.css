@@ -106,7 +106,51 @@
 
 @layer utilities {
   .site-container {
-    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+    width: min(88%, 1200px);
+    margin-inline: auto;
+  }
+
+  .display-title, .detail-title {
+    font-size: clamp(3rem, 9.6vw, 8rem);
+    font-weight: 650;
+    line-height: .98;
+    letter-spacing: -.071em;
+    margin-left: -.05em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .detail-title {
+    font-size: clamp(2.4rem, 5.8vw, 5rem);
+    line-height: 1.04;
+    letter-spacing: -.057em;
+  }
+
+  .display-title span, .detail-title span { color: var(--signal); }
+
+  .lead {
+    font-size: clamp(1.0625rem, 1.52vw, 1.3125rem);
+    line-height: 1.5;
+    letter-spacing: -.025em;
+    text-wrap: pretty;
+    color: color-mix(in srgb, currentColor 79%, transparent);
+  }
+
+  .kicker {
+    @apply flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-muted-foreground;
+  }
+
+  .kicker::before {
+    content: "";
+    @apply size-2.5 shrink-0 bg-(--signal);
+  }
+
+  .action-link {
+    @apply inline-flex w-fit items-center gap-4 rounded-full bg-foreground px-6 py-4 text-sm font-medium text-background transition-colors hover:bg-(--signal) hover:text-black focus-visible:bg-(--signal) focus-visible:text-black;
+  }
+
+  .section-heading {
+    @apply text-3xl font-semibold tracking-[-.05em] sm:text-4xl;
   }
 
   .editorial-rule {
@@ -118,7 +162,7 @@
   }
 
   .prose-founder {
-    @apply text-[1.05rem] leading-8 text-foreground/85;
+    @apply text-[1.0625rem] leading-8 text-foreground/85 sm:text-lg sm:leading-8;
   }
 
   .prose-founder > * + * {
@@ -138,11 +182,11 @@
   }
 
   .prose-founder blockquote {
-    @apply border-l-2 border-foreground pl-6 text-xl leading-8 text-foreground;
+    @apply border-l-2 border-(--signal) pl-6 text-xl leading-8 text-foreground;
   }
 
   .prose-founder a {
-    @apply underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground;
+    @apply underline decoration-(--signal) decoration-2 underline-offset-4 transition-colors hover:decoration-foreground;
   }
 
   .prose-founder pre {

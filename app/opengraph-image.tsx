@@ -20,8 +20,8 @@ export default async function OpenGraphImage() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        background: "#f7f7f5",
-        color: "#111",
+        background: "#000",
+        color: "#fff",
         padding: "64px",
         border: "1px solid #111",
       }}
@@ -32,6 +32,7 @@ export default async function OpenGraphImage() {
           alignItems: "center",
           gap: 20,
           fontSize: 24,
+          color: "#64daf5",
           letterSpacing: "-0.02em",
         }}
       >
@@ -50,10 +51,10 @@ export default async function OpenGraphImage() {
         <span>Matej Bendík / Slovakia</span>
       </div>
       <div style={{ display: "flex", maxWidth: 980, fontSize: 82, lineHeight: 0.96, letterSpacing: "-0.055em", fontWeight: 700 }}>
-        I build and ship useful internet products.
+        Full-stack developer &amp; AI enthusiast.
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20 }}>
-        <span>Full-stack developer</span><span>matejbendik.com</span>
+        <span>Matej Bendík</span><span>matejbendik.com</span>
       </div>
     </div>,
     size,

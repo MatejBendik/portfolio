@@ -12,14 +12,9 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-const links = [
-  { label: "Work", href: "/#work" },
-  { label: "Products", href: "/products" },
-  { label: "Blog", href: "/blog" },
-  { label: "About", href: "/about" },
-];
+import type { useNavigation } from "./use-navigation";
 
-export function MobileNav() {
+export function MobileNav({ links }: { links: ReturnType<typeof useNavigation> }) {
   return (
     <Sheet>
       <SheetTrigger asChild>
@@ -36,7 +31,8 @@ export function MobileNav() {
             <SheetClose asChild key={link.href}>
               <Link
                 href={link.href}
-                className="border-b border-border py-5 text-2xl font-medium tracking-tight"
+                aria-current={link.current}
+                className="border-b border-border py-5 text-2xl font-medium tracking-tight aria-[current]:underline decoration-(--signal) underline-offset-6"
               >
                 <span className="mr-4 font-mono text-xs text-muted-foreground">
                   0{index + 1}

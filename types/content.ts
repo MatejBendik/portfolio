@@ -11,6 +11,7 @@ export type ProductTestimonial = {
 };
 
 export type Product = {
+  cover?: "shield" | "toolkit" | "directory" | "snippets";
   slug: string;
   name: string;
   eyebrow: string;
