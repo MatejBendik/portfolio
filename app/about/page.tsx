@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight, BookOpen, Dumbbell, MapPin, Trophy } from "lucide-react";
+import { SocialLinks } from "@/components/social-links";
+import { BookOpen, Dumbbell, MapPin, Trophy } from "lucide-react";
 import { PageIntro } from "@/components/page-intro";
-import { getAge, siteConfig } from "@/lib/site";
+import { getAge } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -54,9 +55,7 @@ export default function AboutPage() {
           <p>
             The long-term goal is simple: build useful software and digital products, earn the freedom to work from anywhere, and keep a public record of the lessons that might help the next builder.
           </p>
-          <a href={siteConfig.socials.x} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-medium">
-            Follow what I’m building <ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
+          <SocialLinks profiles={["x"]} newTab />
         </div>
       </div>
 

@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowDown, MapPin } from "lucide-react";
 import { siteConfig } from "@/lib/site";
+import { SocialLinks } from "@/components/social-links";
 import styles from "./hero.module.css";
 
 export function Hero() {
@@ -19,8 +20,7 @@ export function Hero() {
           <a href="#work" className={styles.primary}>
             View work <ArrowDown size={17} aria-hidden />
           </a>
-          <a href={siteConfig.socials.github}>GitHub <ArrowUpRight aria-hidden /></a>
-          <a href={siteConfig.socials.x}>X <ArrowUpRight aria-hidden /></a>
+          <SocialLinks profiles={["github", "x"]} />
         </div>
       </div>
       <div className={styles.art} aria-hidden>

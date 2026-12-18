@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
-  ExternalLink,
   FileText,
   Package,
   Search,
   UserRound,
 } from "lucide-react";
+import { platforms, socialProfiles } from "@/components/social-links";
 import { products } from "@/content/products";
 import { siteConfig } from "@/lib/site";
 import { Button } from "@/components/ui/button";
@@ -30,13 +30,11 @@ const routes = [
   { label: "About", href: "/about", icon: UserRound },
 ];
 
-const socials = [
-  { label: "X / Twitter", href: siteConfig.socials.x },
-  { label: "GitHub", href: siteConfig.socials.github },
-  { label: "Gumroad", href: siteConfig.socials.gumroad },
-  { label: "LinkedIn", href: siteConfig.socials.linkedin },
-  { label: "Instagram", href: siteConfig.socials.instagram },
-];
+const socials = platforms.map((platform) => ({
+  ...socialProfiles[platform],
+  href: siteConfig.socials[platform],
+  label: platform === "x" ? "X / Twitter" : socialProfiles[platform].label,
+}));
 
 export function CommandMenu() {
   const [open, setOpen] = useState(false);
@@ -112,7 +110,7 @@ export function CommandMenu() {
                   key={social.href}
                   onSelect={() => navigate(social.href, true)}
                 >
-                  <ExternalLink aria-hidden="true" />
+                  <social.icon aria-hidden="true" />
                   {social.label}
                   <CommandShortcut>↗</CommandShortcut>
                 </CommandItem>

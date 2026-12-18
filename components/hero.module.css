@@ -35,7 +35,7 @@
   line-height: 1.48;
   text-wrap: pretty;
 }
-.actions, .actions a {
+.actions, .primary {
   display: flex;
   align-items: center;
 }
@@ -45,8 +45,7 @@
   font-weight: 550;
   font-size: 15px;
 }
-.actions a { gap: 5px; min-height: 44px; }
-.actions a:first-child {
+.primary {
   background: var(--foreground);
   color: var(--background);
   padding: 15px 25px;
@@ -54,13 +53,12 @@
   gap: 16px;
   transition: background .2s, color .2s;
 }
-.actions a:first-child:hover {
+.primary:hover {
   background: var(--signal);
   color: #141414;
 }
-.actions svg { width: 17px; height: 17px; transition: transform .25s; }
-.actions a:hover svg { transform: translate(2px,-2px); }
-.actions .primary:hover svg { transform: translateY(3px); }
+.primary svg { width: 17px; height: 17px; transition: transform .25s; }
+.primary:hover svg { transform: translateY(3px); }
 .art {
   position: relative;
   align-self: end;
@@ -91,7 +89,7 @@
   .intro { padding: 44px 0 0; }
   .intro h1 { font-size: min(21vw, 112px); margin-block: 22px; }
   .actions { margin-top: 22px; font-size: 14px; }
-  .actions a:first-child { padding: 13px 19px; gap: 10px; }
+  .primary { padding: 13px 19px; gap: 10px; }
   .art { max-width: 440px; margin: 32px auto 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
