@@ -1,16 +1,14 @@
+"use client";
+
 import Link from "next/link";
 import { CommandMenu } from "@/components/command-menu";
 import { MobileNav } from "@/components/mobile-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 
-const navigation = [
-  { label: "Work", href: "/#work" },
-  { label: "Products", href: "/products" },
-  { label: "Blog", href: "/blog" },
-  { label: "About", href: "/about" },
-];
+import { useNavigation } from "./use-navigation";
 
 export function SiteHeader() {
+  const navigation = useNavigation();
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/88 backdrop-blur-xl">
       <div className="mx-auto w-[88%] max-w-[1200px] flex h-18 items-center justify-between gap-4">
@@ -23,7 +21,8 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="py-2 text-sm font-medium hover:underline decoration-(--signal) decoration-2 underline-offset-6"
+              aria-current={item.current}
+              className="py-2 text-sm font-medium aria-[current]:underline hover:underline decoration-(--signal) decoration-2 underline-offset-6"
             >
               {item.label}
             </Link>

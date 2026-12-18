@@ -13,12 +13,11 @@ export default function ProductsPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Products / Selected work"
-        title="Useful things, shipped."
-        description="A focused collection of security workflows, developer resources, and digital tools built from real problems."
+        title="Products"
+        description="Tools I’ve built for developers, from pre-launch security checks to a searchable code library."
       />
       <section className="site-container pb-24 sm:pb-32" aria-label="Product collection">
-        <ProductList products={products} prioritizeFirst />
+        <ProductList products={products} />
       </section>
     </>
   );

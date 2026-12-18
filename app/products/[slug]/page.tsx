@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight, Check } from "lucide-react";
+import { ProductArt } from "@/components/product-art";
+import { BackLink } from "@/components/page-intro";
 import { getProduct, products } from "@/content/products";
 import { SITE_URL, siteConfig } from "@/lib/site";
 
@@ -57,75 +56,52 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }} />
 
-      <article>
-        <header className="site-container py-12 sm:py-20">
-          <Link href="/products" className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
-            <ArrowLeft className="size-4" aria-hidden="true" /> Back to products
-          </Link>
-          <div className="mt-12 grid gap-10 lg:grid-cols-[1.08fr_.92fr] lg:items-end">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">{product.eyebrow}</p>
-              <h1 className="mt-4 text-balance text-5xl leading-[.94] font-semibold tracking-[-0.055em] sm:text-7xl">{product.name}</h1>
-              <p className="mt-7 max-w-2xl text-xl leading-8 text-muted-foreground">{product.summary}</p>
-              <Button asChild size="lg" className="mt-8 rounded-full px-6">
-                <a href={product.externalUrl} target="_blank" rel="noreferrer">
-                  View product <ArrowUpRight aria-hidden="true" />
-                </a>
-              </Button>
-            </div>
-            <div className="grid grid-cols-3 border-y border-border">
-              {product.metrics.map((metric) => (
-                <div key={metric.label} className="border-r border-border py-5 pr-3 last:border-r-0 last:pl-4">
-                  <p className="font-mono text-xl font-medium sm:text-2xl">{metric.value}</p>
-                  <p className="mt-1 text-xs leading-5 text-muted-foreground">{metric.label}</p>
-                </div>
-              ))}
-            </div>
+      <article className="site-container pt-8 pb-20 sm:pt-12">
+        <BackLink href="/products">All products</BackLink>
+        <header className="grid items-center gap-10 py-10 sm:py-16 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <p className="kicker">{product.eyebrow}</p>
+            <h1 className="detail-title mt-5">{product.name}<span aria-hidden="true">.</span></h1>
+            <p className="lead mt-6 max-w-xl">{product.summary}</p>
+            <a className="action-link mt-8" href={product.externalUrl} target="_blank" rel="noreferrer">
+              View on Gumroad <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
           </div>
+          <ProductArt slug={product.slug} />
         </header>
 
-        <div className="border-y border-border bg-muted/40">
-          <div className="site-container py-8 sm:py-12">
-            <div className="relative aspect-[16/9] overflow-hidden border border-border bg-card">
-              <Image src={product.images[0].src} alt={product.images[0].alt} fill loading="eager" sizes="(max-width: 1280px) 100vw, 1200px" className="object-cover grayscale transition duration-700 hover:grayscale-0" />
+        <dl className="grid gap-5 border-y py-8 sm:grid-cols-3 sm:py-10">
+          {product.metrics.map((metric) => (
+            <div key={metric.label} className="flex items-center gap-4 sm:flex-col sm:items-start sm:gap-2">
+              <dt className="text-sm text-muted-foreground">{metric.label}</dt>
+              <dd className="order-first text-3xl font-semibold tracking-tight sm:text-5xl">{metric.value}</dd>
             </div>
-          </div>
-        </div>
+          ))}
+        </dl>
 
-        <div className="site-container grid gap-16 py-20 sm:py-28 lg:grid-cols-[.72fr_1.28fr]">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">The problem</p>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Built because the usual workflow was not enough.</h2>
+        <section className="grid gap-6 py-12 md:grid-cols-[1fr_2fr] md:py-20">
+          <h2 className="section-heading">Why I built it</h2>
+          <div className="lead max-w-[60ch] space-y-5">
+            <p>{product.problem}</p>
+            <p>{product.description}</p>
           </div>
-          <div>
-            <p className="text-xl leading-8 text-muted-foreground">{product.problem}</p>
-            <p className="mt-8 text-xl leading-8">{product.description}</p>
-          </div>
-        </div>
+        </section>
 
-        <section className="border-y border-border" aria-labelledby="inside-heading">
-          <div className="site-container grid gap-12 py-20 sm:py-24 lg:grid-cols-[.72fr_1.28fr]">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">What&apos;s inside</p>
-              <h2 id="inside-heading" className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Designed to be useful on day one.</h2>
-            </div>
-            <ul className="divide-y divide-border border-y border-border">
+        <section className="grid gap-6 border-t pt-12 md:grid-cols-[1fr_2fr] md:pt-20">
+          <h2 className="section-heading">What’s inside</h2>
+          <div>
+            <ul className="divide-y">
               {product.sellingPoints.map((point) => (
-                <li key={point} className="flex gap-4 py-5 leading-7">
-                  <Check className="mt-1 size-4 shrink-0" aria-hidden="true" />
+                <li key={point} className="flex gap-4 py-5 leading-7 first:pt-0 sm:text-lg">
+                  <Check className="mt-1 size-5 shrink-0 rounded-full bg-(--signal) p-1 text-black" strokeWidth={3} aria-hidden="true" />
                   {point}
                 </li>
               ))}
             </ul>
+            <a className="action-link mt-6" href={product.gumroadUrl} target="_blank" rel="noreferrer">
+              Get {product.name} <ArrowUpRight className="shrink-0" size={18} aria-hidden="true" />
+            </a>
           </div>
-        </section>
-
-        <section className="site-container py-20 text-center sm:py-28">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Ready when you are</p>
-          <h2 className="mx-auto mt-4 max-w-3xl text-balance text-4xl font-semibold tracking-tight sm:text-6xl">Make {product.name} part of your workflow.</h2>
-          <Button asChild size="lg" className="mt-8 rounded-full px-6">
-            <a href={product.gumroadUrl} target="_blank" rel="noreferrer">Explore on Gumroad <ArrowUpRight aria-hidden="true" /></a>
-          </Button>
         </section>
       </article>
     </>

@@ -15,9 +15,8 @@ export default function BlogPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Blog / Field notes"
-        title="Ideas that deserve a permanent URL."
-        description="Notes from building products, learning in public, working with discipline, and creating a life around useful work."
+        title="Writing"
+        description="Notes on building software, working with AI, and what I’ve learned from shipping my own projects."
       />
       <section className="site-container pb-24 sm:pb-32" aria-label="All articles">
         {posts.length ? (

@@ -13,8 +13,8 @@ export default async function ProductOpenGraphImage({ params }: { params: Promis
   const product = getProduct(slug) ?? products[0];
 
   return new ImageResponse(
-    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#0d0d0d", color: "#f5f5f5", padding: "64px" }}>
-      <div style={{ display: "flex", fontSize: 22, textTransform: "uppercase", letterSpacing: "0.12em", color: "#aaa" }}>Product by Matej Bendík</div>
+    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#000", color: "#f5f5f5", padding: "64px" }}>
+      <div style={{ display: "flex", fontSize: 22, textTransform: "uppercase", letterSpacing: "0.12em", color: "#64daf5" }}>Product by Matej Bendík</div>
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div style={{ display: "flex", fontSize: 86, lineHeight: 0.96, letterSpacing: "-0.055em", fontWeight: 700 }}>{product.name}</div>
         <div style={{ display: "flex", marginTop: 24, maxWidth: 900, fontSize: 28, lineHeight: 1.35, color: "#bbb" }}>{product.summary}</div>

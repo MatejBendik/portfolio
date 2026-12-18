@@ -217,3 +217,27 @@ test("unknown routes use the custom not-found page", async ({ page }) => {
     page.getByRole("heading", { name: /not been shipped/i }),
   ).toBeVisible();
 });
+
+for (const [index, slug, back] of [
+  ["products", "shipsafe-ai", "All products"],
+  ["blog", "security-before-you-ship", "All writing"],
+]) {
+  test(`${index} links to detail pages and back`, async ({ page }) => {
+    await page.goto(`/${index}`);
+    const main = page.getByRole("main");
+    await main.locator(`a[href="/${index}/${slug}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`/${index}/${slug}$`));
+    await expect(main.getByRole("heading", { level: 1 })).toBeVisible();
+    if (index === "products") {
+      await expect(main.getByRole("link", { name: "View on Gumroad" })).toHaveAttribute(
+        "href", "https://matejbendik.gumroad.com/l/shipsafeai",
+      );
+    } else {
+      await expect(main.getByRole("link", { name: "Share on X" })).toHaveAttribute(
+        "href", /x\.com\/intent\/post/,
+      );
+    }
+    await main.getByRole("link", { name: back }).click();
+    await expect(page).toHaveURL(new RegExp(`/${index}$`));
+  });
+}

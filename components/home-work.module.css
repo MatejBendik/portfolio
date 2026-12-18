@@ -61,17 +61,13 @@
   margin-bottom: 48px;
 }
 
-.shield, .globe {
+.globe {
   overflow: hidden;
   border-radius: 12px;
   margin-bottom: 18px;
 }
 
 .features > a > div svg { width: 100%; }
-
-.shield {
-  background: radial-gradient(circle, #444 0%, #171717 70%);
-}
 
 .globe {
   background: #101010;

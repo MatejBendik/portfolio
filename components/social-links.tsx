@@ -13,6 +13,9 @@ export const socialProfiles = {
 type Platform = keyof typeof socialProfiles;
 export const platforms = Object.keys(socialProfiles) as Platform[];
 
+export const socialLinkClass =
+  "group inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-(--signal) hover:text-black focus-visible:bg-(--signal) focus-visible:text-black";
+
 export function SocialLinks({
   profiles = platforms,
   newTab = false,
@@ -32,7 +35,7 @@ export function SocialLinks({
             title={label}
             target={newTab ? "_blank" : undefined}
             rel={newTab ? "noreferrer" : undefined}
-            className="group inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-(--signal) hover:text-black focus-visible:bg-(--signal) focus-visible:text-black"
+            className={socialLinkClass}
           >
             <Icon
               aria-hidden="true"
