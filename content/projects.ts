@@ -18,7 +18,10 @@ export const diplomaProject: Project = {
   period: "2026",
   description: "Dynamic analysis of GitHub repos running in the cloud.",
   outcome: "Research pipeline",
-  technologies: ["Python", "Docker", "ZAP", "Matplotlib", "psutil"],
+  technologies: [
+    "Next.js", "Tailwind CSS", "shadcn/ui", "Python", "FastAPI", "PostgreSQL",
+    "Docker", "Grafana k6", "Pydantic", "psutil", "ZAP",
+  ],
   links: [
     { label: "View source", href: "https://github.com/MatejBendik/diploma-project", external: true },
   ],

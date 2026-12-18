@@ -147,9 +147,15 @@ test("selected projects are presented with working destinations", async ({
   });
   await expect(section).toBeInViewport();
   const projects = section.getByRole("heading", { level: 3 });
-  await expect(projects.first()).toHaveText("Diploma Project");
+  await expect(projects.nth(0)).toHaveText("ShipSafe AI");
+  await expect(projects.nth(1)).toHaveText("GlobeAlbum");
+  await expect(projects.nth(2)).toHaveText("Diploma Project");
   const diploma = section.getByRole("article").first();
   await expect(diploma.getByText("Dynamic analysis of GitHub repos running in the cloud.")).toBeVisible();
+  await expect(diploma.getByRole("listitem")).toHaveText([
+    "Next.js", "Tailwind CSS", "shadcn/ui", "Python", "FastAPI", "PostgreSQL",
+    "Docker", "Grafana k6", "Pydantic", "psutil", "ZAP",
+  ]);
   await expect(diploma.getByRole("link")).toHaveCount(1);
   await expect(diploma.getByRole("link")).toHaveAttribute(
     "href", "https://github.com/MatejBendik/diploma-project",

@@ -78,7 +78,6 @@ export function HomeWork() {
     <div className={styles.container}>
       <section id="work" aria-label="Selected work">
         <SectionTitle number="01" title="Selected work" action="Explore products" href="/products" />
-        <ProjectRow project={diplomaProject} subtitle={diplomaProject.description} />
         <div className={styles.features}>
           <Link href="/products/shipsafe-ai">
             {shipSafe && <ProductArt product={shipSafe} />}
@@ -93,6 +92,7 @@ export function HomeWork() {
             <TechStack name={globe.name} technologies={globe.technologies} />
           </a>
         </div>
+        <ProjectRow project={diplomaProject} subtitle={diplomaProject.description} />
         {projects.filter((project) => project !== globe && project !== diplomaProject).map((project) => (
           <ProjectRow key={project.name} project={project} />
         ))}
