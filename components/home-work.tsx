@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { workExperiences } from "@/content/experience";
-import { projects } from "@/content/projects";
+import { diplomaProject, projects, type Project } from "@/content/projects";
 import { getAllPosts, formatDate } from "@/lib/blog";
 import { getCachedContributions } from "@/lib/get-cached-contributions";
 import { siteConfig } from "@/lib/site";
@@ -40,6 +40,34 @@ function SectionTitle({ number, title, href, action }: {
   );
 }
 
+function TechStack({ name, technologies }: Pick<Project, "name" | "technologies">) {
+  return (
+    <ul className={styles.stack} aria-label={`${name} technologies`}>
+      {technologies.map((technology) => <li key={technology}>{technology}</li>)}
+    </ul>
+  );
+}
+
+function ProjectRow({ project, subtitle = project.category }: { project: Project; subtitle?: string }) {
+  return (
+    <article className={styles.row}>
+      <div>
+        <h3>{project.name}</h3>
+        <p>{subtitle}</p>
+        <TechStack name={project.name} technologies={project.technologies} />
+      </div>
+      <div className={styles.links}>
+        {project.links.map((link) => (
+          <Link key={link.href} href={link.href}>
+            {link.label}
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+        ))}
+      </div>
+    </article>
+  );
+}
+
 export function HomeWork() {
   const contributions = getCachedContributions("MatejBendik");
   const shipSafe = getProduct("shipsafe-ai");
@@ -50,31 +78,23 @@ export function HomeWork() {
     <div className={styles.container}>
       <section id="work" aria-label="Selected work">
         <SectionTitle number="01" title="Selected work" action="Explore products" href="/products" />
+        <ProjectRow project={diplomaProject} subtitle={diplomaProject.description} />
         <div className={styles.features}>
           <Link href="/products/shipsafe-ai">
             {shipSafe && <ProductArt product={shipSafe} />}
             <h3>ShipSafe AI <ArrowUpRight aria-hidden="true" /></h3>
             <p>A pre-launch security review for apps built with AI coding agents.</p>
+            <TechStack name="ShipSafe AI" technologies={["Notion", "Node.js", "Codex", "Claude Code", "Cursor"]} />
           </Link>
           <a href={globe.links[0].href}>
             <div className={styles.globe}><GlobePrint /></div>
             <h3>{globe.name} <ArrowUpRight aria-hidden="true" /></h3>
             <p>Turn your travel photos into a globe you can spin and share.</p>
+            <TechStack name={globe.name} technologies={globe.technologies} />
           </a>
         </div>
-        {projects.filter((project) => project !== globe).map((project) => (
-          <article className={styles.row} key={project.name}>
-            <h3>{project.name}</h3>
-            <p>{project.category}</p>
-            <div>
-              {project.links.map((link) => (
-                <Link key={link.href} href={link.href}>
-                  {link.label}
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </Link>
-              ))}
-            </div>
-          </article>
+        {projects.filter((project) => project !== globe && project !== diplomaProject).map((project) => (
+          <ProjectRow key={project.name} project={project} />
         ))}
       </section>
       <section id="experience">

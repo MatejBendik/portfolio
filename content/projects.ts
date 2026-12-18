@@ -12,7 +12,20 @@ export type Project = {
   }>;
 };
 
+export const diplomaProject: Project = {
+  name: "Diploma Project",
+  category: "Dynamic analysis",
+  period: "2026",
+  description: "Dynamic analysis of GitHub repos running in the cloud.",
+  outcome: "Research pipeline",
+  technologies: ["Python", "Docker", "ZAP", "Matplotlib", "psutil"],
+  links: [
+    { label: "View source", href: "https://github.com/MatejBendik/diploma-project", external: true },
+  ],
+};
+
 export const projects: Project[] = [
+  diplomaProject,
   {
     name: "GlobeAlbum",
     category: "Travel collection",

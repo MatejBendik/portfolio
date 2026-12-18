@@ -9,7 +9,7 @@
   padding-block: clamp(32px, 4vw, 60px) clamp(56px, 7vw, 104px);
 }
 
-.title, .title h2, .features h3, .row div, .title a, .row a, .activity h3 a {
+.title, .title h2, .features h3, .links, .title a, .row a, .activity h3 a {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -58,7 +58,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 32px clamp(20px, 2.5vw, 40px);
-  margin-bottom: 48px;
+  margin-block: 16px 40px;
 }
 
 .globe {
@@ -93,14 +93,31 @@
 .row, .post {
   border-top: var(--line);
   display: grid;
-  grid-template-columns: 30% 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   padding-block: 20px;
 }
 
 .row h3 { font-size: 1.25rem; }
-.row div { gap: 20px; }
+.row p { margin-top: 5px; }
+.links { gap: 20px; flex-wrap: wrap; }
+.links a { min-height: 44px; }
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 13px;
+  font: 400 .75rem/1.5 var(--font-geist-mono), monospace;
+}
+
+.stack li {
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: var(--muted);
+  overflow-wrap: anywhere;
+}
 
 .experience {
   display: grid;
@@ -163,16 +180,12 @@
 
 @media (max-width: 720px) {
   .features { grid-template-columns: 1fr; }
-  .row, .post {
+  .row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .post {
     grid-template-columns: 1fr auto;
     gap: 4px;
     padding-block: 18px;
   }
-  .row div {
-    grid-column: 1 / -1;
-    flex-wrap: wrap;
-  }
-  .row p { grid-column: 1; }
   .post svg { grid-area: 1 / 2 / 3; }
   .post time { margin-bottom: 6px; }
   .title h2 { font-size: 1.85rem; gap: 10px; }

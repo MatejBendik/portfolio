@@ -146,6 +146,19 @@ test("selected projects are presented with working destinations", async ({
     name: "Selected work",
   });
   await expect(section).toBeInViewport();
+  const projects = section.getByRole("heading", { level: 3 });
+  await expect(projects.first()).toHaveText("Diploma Project");
+  const diploma = section.getByRole("article").first();
+  await expect(diploma.getByText("Dynamic analysis of GitHub repos running in the cloud.")).toBeVisible();
+  await expect(diploma.getByRole("link")).toHaveCount(1);
+  await expect(diploma.getByRole("link")).toHaveAttribute(
+    "href", "https://github.com/MatejBendik/diploma-project",
+  );
+  for (const name of await projects.allTextContents()) {
+    const stack = section.getByRole("list", { name: `${name.trim()} technologies` });
+    await expect(stack.getByRole("listitem").first()).toBeVisible();
+    expect(await stack.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  }
   await expect(section.getByRole("link", { name: /ShipSafe AI/ })).toHaveAttribute(
     "href", "/products/shipsafe-ai",
   );
