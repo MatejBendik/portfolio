@@ -241,3 +241,16 @@ for (const [index, slug, back] of [
     await expect(page).toHaveURL(new RegExp(`/${index}$`));
   });
 }
+
+test("Work becomes current when navigating from About", async ({ page, isMobile }) => {
+  await page.goto("/about");
+  const menu = page.getByRole("button", { name: "Open navigation" });
+  if (isMobile) await menu.click();
+  const nav = page.getByRole("navigation");
+  await expect(nav.getByRole("link", { name: /About/ })).toHaveAttribute("aria-current", "page");
+  await nav.getByRole("link", { name: /Work/ }).click();
+  await expect(page).toHaveURL(/\/#work$/);
+  await expect(page.locator("#work")).toBeInViewport();
+  if (isMobile) await menu.click();
+  await expect(nav.getByRole("link", { name: /Work/ })).toHaveAttribute("aria-current", "location");
+});

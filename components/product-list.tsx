@@ -12,7 +12,7 @@ export function ProductList({ products }: { products: Product[] }) {
           href={`/products/${product.slug}`}
           className="group motion-safe:[&>div>svg]:transition-transform motion-safe:[&>div>svg]:duration-500 motion-safe:hover:[&>div>svg]:scale-105"
         >
-          <ProductArt slug={product.slug} />
+          <ProductArt product={product} />
           <h2 className="flex items-center justify-between gap-3 text-2xl font-semibold tracking-[-.045em] lg:text-[1.7rem]">
             {product.name}
             <ArrowUpRight aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />

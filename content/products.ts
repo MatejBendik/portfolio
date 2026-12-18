@@ -3,6 +3,7 @@ import type { Product } from "@/types/content";
 export const products: Product[] = [
   {
     slug: "shipsafe-ai",
+    cover: "shield",
     name: "ShipSafe AI",
     eyebrow: "Security system for AI-built apps",
     summary:
@@ -40,6 +41,7 @@ export const products: Product[] = [
   },
   {
     slug: "frontend-toolkit",
+    cover: "toolkit",
     name: "The Frontend Toolkit",
     eyebrow: "Curated developer resource library",
     summary:
@@ -77,6 +79,7 @@ export const products: Product[] = [
   },
   {
     slug: "treasure-useful-websites",
+    cover: "directory",
     name: "Treasure of 500+ Useful Websites",
     eyebrow: "A field guide to the useful web",
     summary:
@@ -114,6 +117,7 @@ export const products: Product[] = [
   },
   {
     slug: "code-snippets-manager",
+    cover: "snippets",
     name: "Code Snippets Manager",
     eyebrow: "Your reusable code library",
     summary:

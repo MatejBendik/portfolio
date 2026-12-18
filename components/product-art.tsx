@@ -1,17 +1,26 @@
+import Image from "next/image";
+import type { Product } from "@/types/content";
+
+export function GlobeGrid() {
+  return (
+    <g transform="translate(270 155) rotate(24)" fill="none" stroke="var(--signal)" strokeWidth="2">
+      <circle r="111" />
+      {[29, 56, 79, 96, 107].map((radius) => (
+        <ellipse key={radius} rx={radius} ry="111" />
+      ))}
+      {[0, 29, 56, 79, 96, 107].map((y) => {
+        const width = Math.sqrt(111 ** 2 - y ** 2);
+        return <path key={y} d={`M-${width} ${y}H${width} M-${width} -${y}H${width}`} />;
+      })}
+      <path d="M0 -111V111" />
+    </g>
+  );
+}
+
 function DirectoryPrint() {
   return (
     <svg viewBox="0 0 540 310" aria-hidden="true">
-      <g transform="translate(270 155) rotate(24)" fill="none" stroke="var(--signal)" strokeWidth="2">
-        <circle r="111" />
-        {[29, 56, 79, 96, 107].map((radius) => (
-          <ellipse key={radius} rx={radius} ry="111" />
-        ))}
-        {[0, 29, 56, 79, 96, 107].map((y) => {
-          const width = Math.sqrt(111 ** 2 - y ** 2);
-          return <path key={y} d={`M-${width} ${y}H${width} M-${width} -${y}H${width}`} />;
-        })}
-        <path d="M0 -111V111" />
-      </g>
+      <GlobeGrid />
       <path d="M296 150L396 209L352 216L381 260L357 275L329 231L301 265Z" fill="white" stroke="#101010" strokeWidth="7" strokeLinejoin="round" />
     </svg>
   );
@@ -85,15 +94,23 @@ function SnippetsPrint() {
   );
 }
 
-const covers: Record<string, React.ComponentType> = {
-  "shipsafe-ai": ShieldPrint,
-  "frontend-toolkit": ToolkitPrint,
-  "treasure-useful-websites": DirectoryPrint,
-  "code-snippets-manager": SnippetsPrint,
-};
+const covers = {
+  shield: ShieldPrint,
+  toolkit: ToolkitPrint,
+  directory: DirectoryPrint,
+  snippets: SnippetsPrint,
+} satisfies Record<NonNullable<Product["cover"]>, React.ComponentType>;
 
-export function ProductArt({ slug }: { slug: string }) {
-  const Print = covers[slug] ?? ToolkitPrint;
+export function ProductArt({ product }: { product: Product }) {
+  if (!product.cover) {
+    const [image] = product.images;
+    return (
+      <div className="relative mb-[18px] aspect-[54/31] overflow-hidden rounded-xl bg-muted">
+        <Image src={image.src} alt={image.alt} fill sizes="(max-width: 1024px) 88vw, 44vw" className="object-contain" />
+      </div>
+    );
+  }
+  const Print = covers[product.cover];
   return (
     <div className="mb-[18px] overflow-hidden rounded-xl bg-[radial-gradient(circle,#343434,#101010_72%)] [&>svg]:w-full">
       <Print />

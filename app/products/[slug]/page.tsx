@@ -67,7 +67,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               View on Gumroad <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           </div>
-          <ProductArt slug={product.slug} />
+          <ProductArt product={product} />
         </header>
 
         <dl className="grid gap-5 border-y py-8 sm:grid-cols-3 sm:py-10">

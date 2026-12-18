@@ -9,23 +9,14 @@ import { siteConfig } from "@/lib/site";
 import { GitHubContributions, GitHubContributionsFallback } from "./github-contributions";
 import { TravelGlobe } from "./travel-globe";
 import { WorkExperience } from "./work-experience";
-import { ProductArt } from "./product-art";
+import { getProduct } from "@/content/products";
+import { GlobeGrid, ProductArt } from "./product-art";
 import styles from "./home-work.module.css";
 
 function GlobePrint() {
   return (
     <svg viewBox="0 0 540 310" aria-hidden="true">
-      <g transform="translate(270 155) rotate(24)" fill="none" stroke="var(--signal)" strokeWidth="2">
-        <circle r="111" />
-        {[29, 56, 79, 96, 107].map((radius) => (
-          <ellipse key={radius} rx={radius} ry="111" />
-        ))}
-        {[0, 29, 56, 79, 96, 107].map((y) => {
-          const width = Math.sqrt(111 ** 2 - y ** 2);
-          return <path key={y} d={`M-${width} ${y}H${width} M-${width} -${y}H${width}`} />;
-        })}
-        <path d="M0 -111V111" />
-      </g>
+      <GlobeGrid />
       <g transform="translate(270 155) rotate(-23)">
         <path d="M113 -38C245 -25 206 30 0 42S-246 -23 -113 -38" fill="none" stroke="#101010" strokeWidth="10" />
         <path d="M113 -38C245 -25 206 30 0 42S-246 -23 -113 -38" fill="none" stroke="#fff" strokeWidth="3" />
@@ -51,6 +42,7 @@ function SectionTitle({ number, title, href, action }: {
 
 export function HomeWork() {
   const contributions = getCachedContributions("MatejBendik");
+  const shipSafe = getProduct("shipsafe-ai");
   const globe = projects.find((project) => project.name === "GlobeAlbum")!;
   const posts = getAllPosts().slice(0, 3);
 
@@ -60,7 +52,7 @@ export function HomeWork() {
         <SectionTitle number="01" title="Selected work" action="Explore products" href="/products" />
         <div className={styles.features}>
           <Link href="/products/shipsafe-ai">
-            <ProductArt slug="shipsafe-ai" />
+            {shipSafe && <ProductArt product={shipSafe} />}
             <h3>ShipSafe AI <ArrowUpRight aria-hidden="true" /></h3>
             <p>A pre-launch security review for apps built with AI coding agents.</p>
           </Link>

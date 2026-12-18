@@ -12,10 +12,9 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-import { useNavigation } from "./use-navigation";
+import type { useNavigation } from "./use-navigation";
 
-export function MobileNav() {
-  const links = useNavigation();
+export function MobileNav({ links }: { links: ReturnType<typeof useNavigation> }) {
   return (
     <Sheet>
       <SheetTrigger asChild>
