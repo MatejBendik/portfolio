@@ -13,14 +13,16 @@ const socialLinks = [
 export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-border">
-      <div className="site-container py-10 sm:py-14">
+      <div className="mx-auto w-[88%] max-w-[1200px] py-10 sm:py-14">
         <div className="grid gap-10 md:grid-cols-[1fr_auto] md:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-              Build. Ship. Learn. Repeat.
+              Get in touch
             </p>
-            <p className="mt-4 max-w-xl text-2xl font-medium tracking-tight sm:text-3xl">
-              Building useful products from Slovakia for the open internet.
+            <p className="mt-4 max-w-xl text-[clamp(1rem,6.6vw,1.5rem)] font-medium tracking-tight sm:text-3xl">
+              <a href={`mailto:${siteConfig.email}`} className="hover:underline decoration-(--signal) underline-offset-6">
+                {siteConfig.email}
+              </a>
             </p>
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-3">
@@ -42,7 +44,7 @@ export function SiteFooter() {
           <p>© {new Date().getFullYear()} Matej Bendík.</p>
           <div className="flex gap-4">
             <Link href="/rss.xml" className="hover:text-foreground">RSS</Link>
-            <a href={`mailto:${siteConfig.email}`} className="hover:text-foreground">Email</a>
+            <a href="#top" className="hover:text-foreground">Back to top ↑</a>
           </div>
         </div>
       </div>

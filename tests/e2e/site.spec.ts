@@ -140,9 +140,15 @@ test("selected projects are presented with working destinations", async ({
 }) => {
   await page.goto("/");
 
+  await page.getByRole("link", { name: "View work" }).click();
+  await expect(page).toHaveURL(/#work$/);
   const section = page.getByRole("region", {
-    name: "Built to work in the real world.",
+    name: "Selected work",
   });
+  await expect(section).toBeInViewport();
+  await expect(section.getByRole("link", { name: /ShipSafe AI/ })).toHaveAttribute(
+    "href", "/products/shipsafe-ai",
+  );
   await expect(
     section.getByRole("heading", { name: "MakeDock" }),
   ).toBeVisible();
