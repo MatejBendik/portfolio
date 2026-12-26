@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useRef, type ComponentProps } from "react"
+import { useCallback, useRef } from "react"
 import {
   differenceInCalendarDays,
   differenceInMonths,
@@ -22,9 +22,7 @@ import { ChevronsUpDownIcon } from "@/components/chevrons-up-down-icon"
 import { BriefcaseBusinessIcon, InfinityIcon } from "lucide-react"
 
 export type ExperiencePositionItemType = {
-  /** Unique identifier for the position */
   id: string
-  /** The job title or position name */
   title: string
   /**
    * Employment period of the position.
@@ -36,39 +34,24 @@ export type ExperiencePositionItemType = {
     /** End date; leave undefined for "Present". */
     end?: string
   }
-  /** The type of employment (e.g., "Full-time", "Part-time", "Contract") */
   employmentType?: string
-  /** A brief description of the position or responsibilities */
   description?: string
-  /** An icon representing the position */
   icon?: React.ReactElement
-  /** A list of skills associated with the position */
   skills?: string[]
-  /** Indicates if the position details are expanded in the UI */
   isExpanded?: boolean
 }
 
 export type ExperienceItemType = {
-  /** Unique identifier for the experience item */
   id: string
-  /** Name of the company where the experience was gained */
   companyName: string
-  /** URL or path to the company's logo image */
   companyLogo?: string
-  /** URL to the company's website. */
   companyWebsite?: string
-  /**
-   * List of positions held at the company
-   * @fumadocsHref #experiencepositionitemtype
-   * */
   positions: ExperiencePositionItemType[]
-  /** Indicates if this is the user's current employer */
   isCurrentEmployer?: boolean
 }
 
 export type WorkExperienceProps = {
   className?: string
-  /** @fumadocsHref #experienceitemtype */
   experiences: ExperienceItemType[]
 }
 
@@ -251,47 +234,23 @@ export function ExperiencePositionItem({
 
         <CollapsibleContent className="overflow-hidden">
           {position.description && (
-            <Prose className="pt-2 pl-9">
+            <div className="prose max-w-none prose-ncdai prose-zinc dark:prose-invert pt-2 pl-9">
               <ReactMarkdown>{position.description}</ReactMarkdown>
-            </Prose>
+            </div>
           )}
         </CollapsibleContent>
 
-        {Array.isArray(position.skills) && position.skills.length > 0 && (
+        {!!position.skills?.length && (
           <ul className="not-prose flex flex-wrap gap-1.5 pt-3 pl-9">
             {position.skills.map((skill, index) => (
               <li key={index} className="flex">
-                <Skill>{skill}</Skill>
+                <span className="inline-flex items-center rounded-md border bg-muted/50 px-1.5 py-0.5 font-mono text-xs text-muted-foreground">{skill}</span>
               </li>
             ))}
           </ul>
         )}
       </div>
     </Collapsible>
-  )
-}
-
-function Prose({ className, ...props }: ComponentProps<"div">) {
-  return (
-    <div
-      className={cn(
-        "prose max-w-none prose-ncdai prose-zinc dark:prose-invert",
-        className
-      )}
-      {...props}
-    />
-  )
-}
-
-function Skill({ className, ...props }: ComponentProps<"span">) {
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center rounded-md border bg-muted/50 px-1.5 py-0.5 font-mono text-xs text-muted-foreground",
-        className
-      )}
-      {...props}
-    />
   )
 }
 
@@ -321,9 +280,6 @@ function formatDuration(start: string, end?: string): string {
 
   // +1 to count both the start and end months inclusively.
   const totalMonths = differenceInMonths(endDate, startDate) + 1
-  if (totalMonths <= 0) {
-    return ""
-  }
 
   if (totalMonths < 12) {
     return `${totalMonths}m`

@@ -153,14 +153,6 @@
     @apply text-3xl font-semibold tracking-[-.05em] sm:text-4xl;
   }
 
-  .editorial-rule {
-    @apply border-t border-border;
-  }
-
-  .text-balance {
-    text-wrap: balance;
-  }
-
   .prose-founder {
     @apply text-[1.0625rem] leading-8 text-foreground/85 sm:text-lg sm:leading-8;
   }

@@ -62,16 +62,13 @@
 }
 
 .globe {
+  background: #101010;
   overflow: hidden;
   border-radius: 12px;
   margin-bottom: 18px;
 }
 
 .features > a > div svg { width: 100%; }
-
-.globe {
-  background: #101010;
-}
 
 .features h3, .activity h3, .post h3, .row h3 {
   font-weight: 550;

@@ -19,7 +19,7 @@ function isFrontmatter(value: unknown): value is BlogFrontmatter {
   );
 }
 
-export function getAllPosts({ includeDrafts = false } = {}): BlogPost[] {
+export function getAllPosts(): BlogPost[] {
   if (!fs.existsSync(BLOG_DIRECTORY)) return [];
 
   return fs
@@ -41,7 +41,7 @@ export function getAllPosts({ includeDrafts = false } = {}): BlogPost[] {
         readingTime: readingTime(content).text,
       };
     })
-    .filter((post) => includeDrafts || !post.draft)
+    .filter((post) => !post.draft)
     .sort(
       (a, b) =>
         new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),

@@ -5,7 +5,6 @@ import {
   Fragment,
   useContext,
   useMemo,
-  type CSSProperties,
   type HTMLAttributes,
   type ReactNode,
 } from "react"
@@ -34,7 +33,6 @@ type Week = Array<Activity | undefined>
 
 export type Labels = {
   months?: string[]
-  weekdays?: string[]
   totalCount?: string
   legend?: {
     less?: string
@@ -81,7 +79,6 @@ const DEFAULT_MONTH_LABELS = [
 
 const DEFAULT_LABELS: Labels = {
   months: DEFAULT_MONTH_LABELS,
-  weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
   totalCount: "{{count}} activities in {{year}}",
   legend: {
     less: "Less",
@@ -98,7 +95,6 @@ const THEME = cn(
 )
 
 type ContributionGraphContextType = {
-  data: Activity[]
   weeks: Week[]
   blockMargin: number
   blockRadius: number
@@ -108,7 +104,6 @@ type ContributionGraphContextType = {
   labelHeight: number
   maxLevel: number
   totalCount: number
-  weekStart: WeekDay
   year: number
   width: number
   height: number
@@ -130,23 +125,14 @@ const useContributionGraph = () => {
 }
 
 const fillHoles = (activities: Activity[]): Activity[] => {
-  if (activities.length === 0) {
-    return []
-  }
-
-  // Sort activities by date to ensure correct date range
   const sortedActivities = [...activities].sort((a, b) =>
     a.date.localeCompare(b.date)
   )
 
   const calendar = new Map<string, Activity>(activities.map((a) => [a.date, a]))
 
-  const firstActivity = sortedActivities[0] as Activity
-  const lastActivity = sortedActivities.at(-1)
-
-  if (!lastActivity) {
-    return []
-  }
+  const firstActivity = sortedActivities[0]
+  const lastActivity = sortedActivities[sortedActivities.length - 1]
 
   return eachDayOfInterval({
     start: parseISO(firstActivity.date),
@@ -154,11 +140,7 @@ const fillHoles = (activities: Activity[]): Activity[] => {
   }).map((day) => {
     const date = formatISO(day, { representation: "date" })
 
-    if (calendar.has(date)) {
-      return calendar.get(date) as Activity
-    }
-
-    return {
+    return calendar.get(date) ?? {
       date,
       count: 0,
       level: 0,
@@ -175,7 +157,7 @@ const groupByWeeks = (
   }
 
   const normalizedActivities = fillHoles(activities)
-  const firstActivity = normalizedActivities[0] as Activity
+  const firstActivity = normalizedActivities[0]
   const firstDate = parseISO(firstActivity.date)
   const firstCalendarDate =
     getDay(firstDate) === weekStart
@@ -183,9 +165,7 @@ const groupByWeeks = (
       : subWeeks(nextDay(firstDate, weekStart), 1)
 
   const paddedActivities = [
-    ...(new Array(differenceInCalendarDays(firstDate, firstCalendarDate)).fill(
-      undefined
-    ) as Activity[]),
+    ...Array<Activity | undefined>(differenceInCalendarDays(firstDate, firstCalendarDate)).fill(undefined),
     ...normalizedActivities,
   ]
 
@@ -225,7 +205,7 @@ const getMonthLabels = (
 
       const prevLabel = labels.at(-1)
 
-      if (weekIndex === 0 || !prevLabel || prevLabel.label !== month) {
+      if (prevLabel?.label !== month) {
         return labels.concat({ weekIndex, label: month })
       }
 
@@ -241,11 +221,9 @@ export type ContributionGraphProps = HTMLAttributes<HTMLDivElement> & {
   fontSize?: number
   labels?: Labels
   maxLevel?: number
-  style?: CSSProperties
   totalCount?: number
   weekStart?: WeekDay
   children: ReactNode
-  className?: string
 }
 
 export const ContributionGraph = ({
@@ -287,7 +265,6 @@ export const ContributionGraph = ({
   return (
     <ContributionGraphContext.Provider
       value={{
-        data,
         weeks,
         blockMargin,
         blockRadius,
@@ -297,7 +274,6 @@ export const ContributionGraph = ({
         labelHeight,
         maxLevel,
         totalCount,
-        weekStart,
         year,
         width,
         height,
@@ -356,7 +332,6 @@ export type ContributionGraphCalendarProps = Omit<
   "children"
 > & {
   hideMonthLabels?: boolean
-  className?: string
   children: (props: {
     activity: Activity
     dayIndex: number
