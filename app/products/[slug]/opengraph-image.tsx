@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
 import { getProduct, products } from "@/content/products";
 
@@ -10,7 +11,8 @@ export function generateStaticParams() {
 
 export default async function ProductOpenGraphImage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = getProduct(slug) ?? products[0];
+  const product = getProduct(slug);
+  if (!product) notFound();
 
   return new ImageResponse(
     <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#000", color: "#f5f5f5", padding: "64px" }}>

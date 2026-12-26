@@ -6,13 +6,20 @@ import type { BlogFrontmatter, BlogPost } from "@/types/content";
 
 const BLOG_DIRECTORY = path.join(process.cwd(), "content/blog");
 
+function isBlogDate(value: unknown): value is string {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(value);
+  return Number.isFinite(date.getTime()) && date.toISOString().startsWith(value);
+}
+
 function isFrontmatter(value: unknown): value is BlogFrontmatter {
   if (!value || typeof value !== "object") return false;
   const data = value as Partial<BlogFrontmatter>;
   return (
     typeof data.title === "string" &&
     typeof data.description === "string" &&
-    typeof data.publishedAt === "string" &&
+    isBlogDate(data.publishedAt) &&
+    (data.updatedAt === undefined || isBlogDate(data.updatedAt)) &&
     Array.isArray(data.tags) &&
     data.tags.every((tag) => typeof tag === "string") &&
     typeof data.draft === "boolean"

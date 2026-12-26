@@ -16,8 +16,8 @@ export function GET() {
       (post) => `
       <item>
         <title>${escapeXml(post.title)}</title>
-        <link>${SITE_URL}/blog/${post.slug}</link>
-        <guid isPermaLink="true">${SITE_URL}/blog/${post.slug}</guid>
+        <link>${SITE_URL}/blog/${encodeURIComponent(post.slug)}</link>
+        <guid isPermaLink="true">${SITE_URL}/blog/${encodeURIComponent(post.slug)}</guid>
         <description>${escapeXml(post.description)}</description>
         <pubDate>${new Date(`${post.publishedAt}T00:00:00Z`).toUTCString()}</pubDate>
       </item>`,

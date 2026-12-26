@@ -45,22 +45,16 @@ type MonthLabel = {
   label: string
 }
 
+// Reserve space for the first and last months, even for partial weeks.
 const spaceMonthLabels = (
   labels: MonthLabel[],
+  weekCount: number,
   minimumWeekGap: number
 ): MonthLabel[] =>
-  labels.reduce<MonthLabel[]>((spacedLabels, label) => {
-    const previousLabel = spacedLabels.at(-1)
-
-    if (
-      previousLabel &&
-      label.weekIndex - previousLabel.weekIndex < minimumWeekGap
-    ) {
-      return [...spacedLabels.slice(0, -1), label]
-    }
-
-    return [...spacedLabels, label]
-  }, [])
+  labels.filter(({ weekIndex }, index) =>
+    index === 0 || index === labels.length - 1 ||
+    (weekIndex >= minimumWeekGap && weekCount - weekIndex >= 2 * minimumWeekGap)
+  )
 
 const DEFAULT_MONTH_LABELS = [
   "Jan",
@@ -184,18 +178,20 @@ const getMonthLabels = (
 ): MonthLabel[] => {
   return weeks
     .reduce<MonthLabel[]>((labels, week, weekIndex) => {
-      const firstActivity = week.find((activity) => activity !== undefined)
+      const activity = weekIndex === weeks.length - 1
+        ? week.at(-1)
+        : week.find((day) => day !== undefined)
 
-      if (!firstActivity) {
+      if (!activity) {
         throw new Error(
           `Unexpected error: Week ${weekIndex + 1} is empty: [${week}].`
         )
       }
 
-      const month = monthNames[getMonth(parseISO(firstActivity.date))]
+      const month = monthNames[getMonth(parseISO(activity.date))]
 
       if (!month) {
-        const monthName = new Date(firstActivity.date).toLocaleString("en-US", {
+        const monthName = parseISO(activity.date).toLocaleString("en-US", {
           month: "short",
         })
         throw new Error(
@@ -358,6 +354,7 @@ export const ContributionGraphCalendar = ({
 
       return spaceMonthLabels(
         getMonthLabels(weeks, labels.months),
+        weeks.length,
         minimumWeekGap
       )
     },
@@ -494,7 +491,7 @@ export const ContributionGraphLegend = ({
           <Fragment key={level}>{children({ level })}</Fragment>
         ) : (
           <svg height={blockSize} key={level} width={blockSize}>
-            <title>{`${level} contributions`}</title>
+            <title>{`Activity level ${level} of ${maxLevel}`}</title>
             <rect
               className={cn(THEME)}
               data-level={level}
