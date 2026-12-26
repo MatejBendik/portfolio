@@ -63,7 +63,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <p className="kicker">{product.eyebrow}</p>
             <h1 className="detail-title mt-5">{product.name}<span aria-hidden="true">.</span></h1>
             <p className="lead mt-6 max-w-xl">{product.summary}</p>
-            <a className="action-link mt-8" href={product.externalUrl} target="_blank" rel="noreferrer">
+            <a className="action-link mt-8" href={product.gumroadUrl} target="_blank" rel="noreferrer">
               View on Gumroad <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           </div>

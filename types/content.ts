@@ -3,13 +3,6 @@ export type ProductMetric = {
   label: string;
 };
 
-export type ProductTestimonial = {
-  quote: string;
-  name: string;
-  handle?: string;
-  sourceUrl: string;
-};
-
 export type Product = {
   cover?: "shield" | "toolkit" | "directory" | "snippets";
   slug: string;
@@ -19,13 +12,9 @@ export type Product = {
   description: string;
   problem: string;
   sellingPoints: string[];
-  externalUrl: string;
   gumroadUrl: string;
   images: { src: string; alt: string }[];
-  featured: boolean;
-  status: "active" | "maintained" | "archived";
   metrics: ProductMetric[];
-  testimonials?: ProductTestimonial[];
   seo: { title: string; description: string };
 };
 
@@ -35,7 +24,6 @@ export type BlogFrontmatter = {
   publishedAt: string;
   updatedAt?: string;
   tags: string[];
-  coverImage?: string;
   draft: boolean;
 };
 

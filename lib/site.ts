@@ -2,8 +2,6 @@ export const SITE_URL = "https://matejbendik.com";
 
 export const siteConfig = {
   name: "Matej Bendík",
-  shortName: "Matej",
-  title: "Full-stack developer building useful internet products",
   description:
     "Matej Bendík is a full-stack developer from Slovakia building and shipping useful digital products for developers and solo founders.",
   birthDate: "2003-08-15",

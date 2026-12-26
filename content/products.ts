@@ -18,7 +18,6 @@ export const products: Product[] = [
       "Notion control center for findings, approvals, fix tasks, retests, and reports.",
       "Coverage across authentication, authorization, injection, secrets, AI abuse, privacy, and deployment hardening.",
     ],
-    externalUrl: "https://matejbendik.gumroad.com/l/shipsafeai",
     gumroadUrl: "https://matejbendik.gumroad.com/l/shipsafeai",
     images: [
       {
@@ -26,8 +25,6 @@ export const products: Product[] = [
         alt: "ShipSafe AI product cover",
       },
     ],
-    featured: true,
-    status: "active",
     metrics: [
       { value: "3", label: "AI agent kits" },
       { value: "20+", label: "security risk areas" },
@@ -56,7 +53,6 @@ export const products: Product[] = [
       "A Notion-native library that is easy to search, duplicate, and extend.",
       "Useful for developers learning the ecosystem and experienced builders refining their workflow.",
     ],
-    externalUrl: "https://matejbendik.gumroad.com/l/thefrontendtoolkit",
     gumroadUrl: "https://matejbendik.gumroad.com/l/thefrontendtoolkit",
     images: [
       {
@@ -64,8 +60,6 @@ export const products: Product[] = [
         alt: "The Frontend Toolkit product cover",
       },
     ],
-    featured: true,
-    status: "maintained",
     metrics: [
       { value: "1", label: "organized workspace" },
       { value: "7+", label: "resource categories" },
@@ -94,7 +88,6 @@ export const products: Product[] = [
       "Built for developers, designers, beginners, and independent creators.",
       "A reusable reference library rather than another temporary list of links.",
     ],
-    externalUrl: "https://matejbendik.gumroad.com/l/treasure",
     gumroadUrl: "https://matejbendik.gumroad.com/l/treasure",
     images: [
       {
@@ -102,8 +95,6 @@ export const products: Product[] = [
         alt: "Treasure of 500+ Useful Websites product cover",
       },
     ],
-    featured: true,
-    status: "maintained",
     metrics: [
       { value: "500+", label: "useful websites" },
       { value: "10", label: "core categories" },
@@ -132,7 +123,6 @@ export const products: Product[] = [
       "Search one personal library instead of old repositories and forgotten tabs.",
       "Customize the taxonomy as your stack and coding habits evolve.",
     ],
-    externalUrl: "https://matejbendik.gumroad.com/l/codesnippetsmanager",
     gumroadUrl: "https://matejbendik.gumroad.com/l/codesnippetsmanager",
     images: [
       {
@@ -140,8 +130,6 @@ export const products: Product[] = [
         alt: "Code Snippets Manager product cover",
       },
     ],
-    featured: true,
-    status: "maintained",
     metrics: [
       { value: "1", label: "searchable code library" },
       { value: "∞", label: "custom categories" },
@@ -154,8 +142,6 @@ export const products: Product[] = [
     },
   },
 ];
-
-export const featuredProducts = products.filter((product) => product.featured);
 
 export function getProduct(slug: string) {
   return products.find((product) => product.slug === slug);
