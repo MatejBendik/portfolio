@@ -1,7 +1,7 @@
 "use client"
 
 import { use } from "react"
-import { format } from "date-fns"
+import { format, parseISO } from "date-fns"
 
 import { cn } from "@/lib/utils"
 import { Spinner } from "@/components/ui/spinner"
@@ -69,7 +69,7 @@ export function GitHubContributions({
             <TooltipContent className="font-sans">
               <p>
                 {activity.count} contribution{activity.count === 1 ? null : "s"}{" "}
-                on {format(new Date(activity.date), "dd.MM.yyyy")}
+                on {format(parseISO(activity.date), "dd.MM.yyyy")}
               </p>
             </TooltipContent>
           </Tooltip>

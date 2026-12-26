@@ -5,6 +5,8 @@ import { ArrowUpRight } from "lucide-react";
 import { SocialLinks } from "@/components/social-links";
 import { getAge } from "@/lib/site";
 
+export const revalidate = 86400;
+
 export const metadata: Metadata = {
   title: "About",
   description: "Meet Matej Bendík, a full-stack developer and AI enthusiast from Slovakia.",

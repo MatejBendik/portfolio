@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useRef } from "react"
+import { useState } from "react"
 import {
   differenceInCalendarDays,
   differenceInMonths,
@@ -17,7 +17,6 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
 import { Separator } from "@/components/ui/separator"
-import type { ChevronsUpDownIconHandle } from "@/components/chevrons-up-down-icon"
 import { ChevronsUpDownIcon } from "@/components/chevrons-up-down-icon"
 import { BriefcaseBusinessIcon, InfinityIcon } from "lucide-react"
 
@@ -133,27 +132,15 @@ export type ExperiencePositionItemProps = {
 export function ExperiencePositionItem({
   position,
 }: ExperiencePositionItemProps) {
-  const chevronsUpDownIconRef = useRef<ChevronsUpDownIconHandle>(null)
-
-  const handleOpenChange = useCallback((open: boolean) => {
-    const controls = chevronsUpDownIconRef.current
-    if (!controls) return
-
-    if (open) {
-      controls.startAnimation()
-    } else {
-      controls.stopAnimation()
-    }
-  }, [])
-
+  const [open, setOpen] = useState(position.isExpanded ?? false)
   const { start, end } = position.employmentPeriod
   const isOngoing = !end
   const duration = formatDuration(start, end)
 
   return (
     <Collapsible
-      defaultOpen={position.isExpanded}
-      onOpenChange={handleOpenChange}
+      open={open}
+      onOpenChange={setOpen}
       disabled={!position.description}
       asChild
     >
@@ -185,7 +172,7 @@ export function ExperiencePositionItem({
             </h4>
 
             <div className="shrink-0 text-muted-foreground group-disabled/experience-position:hidden [&_svg]:h-lh [&_svg]:w-4">
-              <ChevronsUpDownIcon ref={chevronsUpDownIconRef} duration={0.15} />
+              <ChevronsUpDownIcon open={open} />
             </div>
           </div>
 

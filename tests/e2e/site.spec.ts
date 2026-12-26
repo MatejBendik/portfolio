@@ -31,6 +31,8 @@ test("command menu opens from the keyboard and navigates", async ({
   await page.getByRole("button", { name: "Open command menu" }).click();
   await expect(page.getByPlaceholder("Go anywhere…")).toBeVisible();
   await page.keyboard.press("Escape");
+  await expect(page.getByPlaceholder("Go anywhere…")).toBeHidden();
+  await expect(page.getByRole("heading", { name: "Command Palette" })).toHaveCount(0);
   await page.keyboard.press(
     process.platform === "darwin" ? "Meta+k" : "Control+k",
   );
@@ -45,15 +47,12 @@ test("theme choice persists", async ({ page }) => {
   await page.reload();
   await expect(page.locator("html")).toHaveClass(/light/);
   await page.getByRole("button", { name: "Toggle color theme" }).click();
-  const theme = await page.locator("html").getAttribute("class");
-  expect(theme).toMatch(/dark|light/);
+  await expect(page.locator("html")).toHaveClass(/dark/);
   await page.reload();
-  expect(await page.locator("html").getAttribute("class")).toContain(
-    theme?.includes("dark") ? "dark" : "light",
-  );
+  await expect(page.locator("html")).toHaveClass(/dark/);
 });
 
-test("core pages have no serious accessibility violations", async ({
+test("core pages have no serious accessibility violations outside color contrast", async ({
   page,
 }) => {
   for (const route of ["/", "/products", "/blog", "/about"]) {
@@ -85,6 +84,16 @@ test("experience details and contribution tooltips are interactive", async ({
 }) => {
   await page.goto("/");
 
+  const currentRole = page.getByRole("button", { name: /Independent Product Builder/ });
+  await expect(currentRole).toHaveAttribute("aria-expanded", "true");
+  const chevron = currentRole.locator('[data-slot="experience-chevron"] path').first();
+  const expandedPath = await chevron.getAttribute("d");
+  await currentRole.click();
+  await expect(currentRole).toHaveAttribute("aria-expanded", "false");
+  await expect(chevron).not.toHaveAttribute("d", expandedPath!);
+  await currentRole.click();
+  await expect(chevron).toHaveAttribute("d", expandedPath!);
+
   const hackathon = page.getByRole("button", { name: /What2Eat · 3rd place/i });
   await hackathon.scrollIntoViewIfNeeded();
   await hackathon.click();
@@ -95,7 +104,7 @@ test("experience details and contribution tooltips are interactive", async ({
     .last();
   await contributionDay.scrollIntoViewIfNeeded();
   await contributionDay.hover();
-  await expect(page.getByRole("tooltip")).toContainText(/contribution.*on/i);
+  await expect(page.getByRole("tooltip")).toHaveText("20 contributions on 01.01.2027");
 
   const emptyContributionDay = page
     .locator('[data-slot="tooltip-trigger"] rect[data-count="0"]')
@@ -118,16 +127,15 @@ test("the rolling contribution graph shows its endpoints without desktop overflo
   await calendar.scrollIntoViewIfNeeded();
   const labels = calendar.locator('[data-slot="month-labels"] text');
 
-  const dates = await calendar
-    .locator("rect[data-date]")
-    .evaluateAll((days) => days.map((day) => day.getAttribute("data-date")!));
-  const monthLabel = (date: string) =>
-    new Intl.DateTimeFormat("en", {
-      month: "short",
-      timeZone: "UTC",
-    }).format(new Date(date));
-  await expect(labels.first()).toHaveText(monthLabel(dates[0]));
-  await expect(labels.last()).toHaveText(monthLabel(dates.at(-1)!));
+  await expect(labels.first()).toHaveText("Dec");
+  await expect(labels.last()).toHaveText("Jan");
+  await expect(calendar.locator("rect[data-date]")).toHaveCount(368);
+  const bounds = await labels.evaluateAll((items) =>
+    items.map((item) => item.getBoundingClientRect()),
+  );
+  for (let i = 1; i < bounds.length; i++) {
+    expect(bounds[i].left).toBeGreaterThan(bounds[i - 1].right);
+  }
   expect(
     await calendar.evaluate(
       (element) => element.scrollWidth <= element.clientWidth + 1,
@@ -185,6 +193,15 @@ test("selected projects are presented with working destinations", async ({
   ).toHaveAttribute("href", "/blog/the-hackathon-we-won");
 });
 
+test("tablet travel globe uses the landscape layout", async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 1100 });
+  await page.goto("/");
+  const globe = page.getByTitle("Matej Bendík’s travel photos on GlobeAlbum");
+  await expect(globe).toBeVisible();
+  const box = await globe.boundingBox();
+  expect(box!.width / box!.height).toBeCloseTo(1.6, 2);
+});
+
 test("travel globe follows the portfolio theme without visitor tracking", async ({
   page,
 }) => {
@@ -206,6 +223,8 @@ test("travel globe follows the portfolio theme without visitor tracking", async 
   const globe = page.getByTitle("Matej Bendík’s travel photos on GlobeAlbum");
   await globe.scrollIntoViewIfNeeded();
   await expect(globe).toBeVisible();
+  const box = await globe.boundingBox();
+  expect(box!.width / box!.height).toBeCloseTo(1, 2);
   await expect(globe).toHaveAttribute(
     "src",
     "https://globealbum.com/embed/matejbendik?theme=light",
@@ -228,6 +247,13 @@ test("travel globe follows the portfolio theme without visitor tracking", async 
   );
   expect(presenceRequests).toEqual([]);
 });
+
+for (const section of ["products", "blog"]) {
+  test(`unknown ${section} social images return 404`, async ({ request }) => {
+    const response = await request.get(`/${section}/missing/opengraph-image`);
+    expect(response.status()).toBe(404);
+  });
+}
 
 test("unknown routes use the custom not-found page", async ({ page }) => {
   const response = await page.goto("/this-page-does-not-exist");

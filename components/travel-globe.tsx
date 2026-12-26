@@ -17,7 +17,7 @@ export function TravelGlobe() {
   const theme = resolvedTheme === "dark" ? "dark" : "light";
 
   return (
-    <div className="aspect-square w-full bg-background sm:aspect-[16/10] xl:aspect-square">
+    <div className="aspect-square w-full bg-background sm:max-[1211px]:aspect-[16/10]">
       {mounted ? (
         <iframe
           src={`https://globealbum.com/embed/matejbendik?theme=${theme}`}

@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
 import { getAllPosts, getPost } from "@/lib/blog";
 
@@ -10,7 +11,8 @@ export function generateStaticParams() {
 
 export default async function BlogOpenGraphImage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = getPost(slug) ?? getAllPosts()[0];
+  const post = getPost(slug);
+  if (!post) notFound();
 
   return new ImageResponse(
     <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#000", color: "#fff", padding: "64px", border: "1px solid #111" }}>

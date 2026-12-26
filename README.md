@@ -34,7 +34,7 @@ pnpm audit --prod
 
 - Edit product data in `content/products.ts`.
 - Add posts as `.mdx` files in `content/blog/` using the existing frontmatter shape.
-- Replace `public/images/matej-bendik-portrait.jpg` to update the primary portrait.
+- Use `public/images/matej-bendik-hero.png` for the homepage hero and `public/images/matej-bendik-portrait.jpg` for the About page, experience and social preview.
 
 Production is designed for Vercel with `matejbendik.com` as the canonical domain.
 
